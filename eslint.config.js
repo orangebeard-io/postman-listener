@@ -22,4 +22,8 @@ module.exports = [
       'no-unused-vars': ['error', { caughtErrors: 'none' }],
     },
   },
+  {
+    files: ['test/**/*.js'],
+    languageOptions: { globals: { ...globals.jest } },
+  },
 ];

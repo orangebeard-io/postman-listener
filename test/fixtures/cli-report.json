@@ -1,0 +1,40 @@
+{
+  "collection": {
+    "info": { "name": "Demo collection" },
+    "item": [
+      {
+        "id": "folder-1",
+        "name": "Users",
+        "item": [
+          { "id": "item-1", "name": "Get user" },
+          { "id": "item-2", "name": "Delete user" }
+        ]
+      }
+    ]
+  },
+  "run": {
+    "meta": { "collectionName": "Demo collection", "started": 1766480400000 },
+    "executions": [
+      {
+        "id": "execution-1",
+        "item": { "id": "item-1", "name": "Get user" },
+        "requestExecuted": { "method": "GET", "url": "http://localhost/users/1", "headers": [] },
+        "response": { "code": 200, "status": "OK", "responseTime": 12, "headers": [], "body": "{\"id\":1}" },
+        "tests": [{ "name": "Status is 200", "status": "passed" }]
+      },
+      {
+        "id": "execution-2",
+        "item": { "id": "item-2", "name": "Delete user" },
+        "requestExecuted": { "method": "DELETE", "url": "http://localhost/users/1", "headers": [] },
+        "response": { "code": 500, "status": "Internal Server Error", "responseTime": 8, "headers": [], "body": "" },
+        "tests": [
+          {
+            "name": "Status is 204",
+            "status": "failed",
+            "error": { "name": "AssertionError", "message": "expected 500 to equal 204" }
+          }
+        ]
+      }
+    ]
+  }
+}
