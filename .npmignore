@@ -2,3 +2,5 @@ coverage
 .gitignore
 .editorconfig
 .github/
+test/
+jest.config.js

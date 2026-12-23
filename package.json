@@ -14,7 +14,8 @@
     "get-version": "echo $npm_package_version",
     "update-version": "release-it --ci --no-git --no-npm.publish",
     "create-changelog": "auto-changelog --template changelog-template.hbs --starting-version v$npm_package_version",
-    "report:postman-cli-json": "node ./bin/postmanCliToOrangebeard.js"
+    "report:postman-cli-json": "node ./bin/postmanCliToOrangebeard.js",
+    "test": "jest"
   },
   "repository": {
     "type": "git",
@@ -28,18 +29,20 @@
   "homepage": "https://github.com/orangebeard-io/postman-listener#readme",
   "dependencies": {
     "@js-joda/core": "^6.3.2",
-    "@orangebeard-io/javascript-client": "^2.0.12",
+    "@orangebeard-io/javascript-client": "^2.0.14",
     "lodash": "^4.18.1",
     "newman": "^6.2.3",
     "xml-formatter": "3.7.1"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@orangebeard-io/jest-listener": "^2.0.4",
     "auto-changelog": "2.7.0",
     "eslint": "10.16.0",
     "eslint-config-prettier": "10.1.9",
     "eslint-plugin-prettier": "5.5.7",
     "globals": "^17.15.0",
+    "jest": "^30.5.2",
     "prettier": "^3.10.2",
     "release-it": "^21.1.3"
   }
